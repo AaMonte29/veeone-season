@@ -1062,6 +1062,7 @@
   .hub-item .muted { font-size: 13px; }
   .hub-go { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 26px; color: var(--muted); }
   .tn-abbr { display: none; }
+  .tl-abbr { display: none; }
   .help-toggle { display: none; }
   .board-more { display: none; }
   a.btn { display: inline-flex; align-items: center; justify-content: center; text-align: center; }
@@ -1134,6 +1135,85 @@
   .gamelog .crest { margin-right: 3px; vertical-align: -3px; }
   .seasonline table td, .seasonline table th { padding: 4px 6px; cursor: default; position: static; }
   .dlg h4 { margin: 14px 0 6px; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  /* Phones, compact: smaller type, tighter tables and bars, shorter buttons, so more
+     fits on a screen. (Last, so it wins over the phone rules above. Text inputs stay
+     16px: smaller and iPhones zoom in when you type.) */
+  @media (max-width: 560px) {
+    body { font-size: 13px; line-height: 1.35; }
+    dialog { font-size: 13px; }
+    main { padding: 8px 8px 32px; }
+    .bar { padding-top: 7px; padding-bottom: 6px; }
+    h1 { font-size: 16px; }
+    .sub { font-size: 11px; }
+    h2, .simhead h2 { font-size: 14px; margin: 14px 0 6px; }
+    h2:first-child { margin-top: 0; }
+    .hcard h3, .dlg h4 { font-size: 11px; margin-bottom: 6px; }
+    .box, .hcard { padding: 9px 10px; }
+    .card { padding: 7px 9px; }
+    .card .v { font-size: 16px; }
+    .cards, .games, .hub, .leaders { gap: 6px !important; }
+    th, td { padding: 3px 5px; }
+    td.rt, .drafttable td.rt, .draft-split .drafttable td.rt { padding: 3px 3px; }
+    th { font-size: 11px; }
+    .seasonline table td, .seasonline table th, .boxtable td, .boxtable th { padding: 3px 5px; }
+    .dlg .seasonline table td, .dlg .seasonline table th { padding: 3px 5px; }
+    .dlg { padding: 12px 10px; }
+    .dlg h3 { font-size: 18px; }
+    .chip, .tag { font-size: 10px; }
+    button, a.btn { min-height: 34px; padding: 5px 10px; font-size: 13px; }
+    .advance button { min-height: 36px; padding: 5px 9px; }
+    .small-btn, .offtable .small-btn, table.lu-t select.lu-pos { min-height: 28px; padding: 2px 8px; font-size: 12px; }
+    select { min-height: 34px; }
+    input:not([type]), input[type=search], input[type=text], input[type=number], textarea { min-height: 36px; }
+    .lu-tools > .segmented button { min-height: 32px; padding: 4px 6px; }
+    table.lu-t td, table.lu-t th { padding: 4px 4px; }
+    table.lu-t td.rt { padding: 4px 1px; font-size: 13px; }
+    .hub-item { padding: 9px 36px 9px 12px; }
+    .hub-item b { font-size: 14px; }
+    .hub-item .muted { font-size: 12px; }
+    .help-toggle { min-height: 28px; padding: 2px 10px; font-size: 12px; }
+    #tabbar a { padding: 4px 2px 5px; font-size: 10px; }
+    #tabbar a .ti { font-size: 16px; }
+    body.has-tabbar { padding-bottom: calc(50px + env(safe-area-inset-bottom, 0px)); }
+    body.has-tabbar .advance { bottom: calc(44px + env(safe-area-inset-bottom, 0px)); }
+    body.has-tabbar .live .advance { bottom: calc(42px + env(safe-area-inset-bottom, 0px)); }
+    body.has-tabbar .lu-hint { bottom: calc(52px + env(safe-area-inset-bottom, 0px)); }
+    #totop { width: 38px; height: 38px; font-size: 17px; bottom: calc(58px + env(safe-area-inset-bottom, 0px)); }
+    .gamecard:not(.mine) { padding: 7px 9px; }
+    .hero { padding: 10px 12px; margin-bottom: 8px; }
+    .herotop { gap: 10px; }
+    .herotop svg.crest { width: 40px; height: 40px; }
+    .heroacts { gap: 6px; margin-top: 8px; }
+    .pp-chips { gap: 4px; }
+    .herotitle { font-size: 21px; }
+    /* profiles and other popups */
+    .close { width: 40px; height: 36px; min-height: 0; font-size: 24px; margin-bottom: -30px; margin-right: -10px; }
+    .pp-jump { margin: 8px 0 2px; padding: 4px 0; gap: 4px; }
+    .pp-jump button { min-height: 26px; padding: 2px 8px; font-size: 11px; }
+    .rbars { gap: 4px 8px; margin: 8px 0; }
+    .rbars.grouped { gap: 4px 6px; }
+    .dlg .rbar { height: 11px; }
+    .segmented button, .lu-tools > .segmented button { min-height: 30px; padding: 3px 8px; }
+    button.ap { min-height: 22px; padding: 0 7px; font-size: 10px; }
+    table.lu-t td.nm { line-height: 1.2; }
+    /* tables, smaller still: more columns and rows on a screen */
+    table { font-size: 12px; }
+    th, td, .seasonline table td, .seasonline table th, .dlg .seasonline table td, .dlg .seasonline table th,
+    .boxtable td, .boxtable th, .contracts td, .contracts th { padding: 2px 4px; }
+    th { font-size: 10px; }
+    td.rt, .drafttable td.rt, .draft-split .drafttable td.rt { padding: 2px 2px; min-width: 0; }
+    table.lu-t td, table.lu-t th { padding: 2px 3px; }
+    table.lu-t td.rt { padding: 2px 1px; font-size: 12px; min-width: 24px; }
+    table.lu-t td.lu-n { font-size: 13px; }
+    td svg.crest { width: 14px; height: 14px; margin-right: 3px; vertical-align: -2px; }
+    td .tag, td .chip { font-size: 9px; padding: 0 4px; }
+    td .tl-full, td .tag.mine { display: none; }
+    td .tl-abbr { display: inline; }
+    /* buttons and dropdowns inside tables: short (dropdowns keep 16px text so
+       iPhones don't zoom in on a tap) */
+    td button, td .small-btn, .offtable .small-btn { min-height: 24px; padding: 1px 7px; font-size: 11px; }
+    td select, .offtable select, table.lu-t select.lu-pos, td.nm select.farmswap { min-height: 0; height: 26px; padding: 0 2px; }
+  }
 </style>
 </head>
 <body>
@@ -1589,7 +1669,9 @@ function seasonNow(p, today, recorded) {
 // ---------- tables ----------
 const sorts = {};
 function teamLink(name) {
-  return `<a class="teamlink" href="#team/${encodeURIComponent(name)}">${teamName(name)}</a>${isMine(name) ? `<span class="tag mine">You</span>` : ""}`;
+  // (in a table on a phone: just the crest and abbreviation, see .tl-abbr)
+  const abbr = (byTeam[name] && byTeam[name].abbr) || name;
+  return `<a class="teamlink" href="#team/${encodeURIComponent(name)}">${teamIcon(name)}<span class="tl-full">${esc(name)}</span><span class="tl-abbr">${esc(abbr)}</span></a>${isMine(name) ? `<span class="tag mine">You</span>` : ""}`;
 }
 function playerLink(p) { return `<a data-player="${p.id}">${esc(p.name)}</a>${rookieMark(p.name)}`; }
 const ovrCols = () => [
@@ -1640,7 +1722,7 @@ const statTeamCell = (r) => r.playedFor
 const BAT_COLS = (withTeam, withRatings) => [
   { key: "name", label: "Player", text: true, cell: playerLink, value: (r) => r.name },
   ...(withTeam ? [{ key: "team", label: "Team", text: true, cell: statTeamCell }] : []),
-  { key: "posOrder", label: "Pos", text: true, cell: (r) => (r.bench ? `${r.pos} <span class="tag">Bench</span>` : r.pos) },
+  { key: "posOrder", label: "Pos", text: true, cell: (r) => (r.bench ? `${r.pos} <span class="tag" title="Bench"><span class="tl-full">Bench</span><span class="tl-abbr">BN</span></span>` : r.pos) },
   { key: "hand", label: "B", text: true, cell: (r) => r.hand },
   { key: "age", label: "Age" },
   { key: "salary", label: "Salary", fmt: money, title: "This season's salary" },
