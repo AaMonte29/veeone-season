@@ -3814,38 +3814,47 @@ function ratingChangeTable(pts, isB, name) {
     const big = Math.abs(d) >= 3 ? " big" : "";
     return d > 0 ? `<span class="rd up${big}"${t}>+${d}</span>` : d < 0 ? `<span class="rd down${big}"${t}>&minus;${-d}</span>` : `<span class="rd same"${t}>&middot;</span>`;
   };
-  let anyAdj = false, warSum = 0, warAny = false;
+  // The change shown is his own (aging and growth), without the league-wide adjustment;
+  // seasons saved before that was recorded show the whole change (marked with *).
+  let anyAdj = false, anyOld = false, warSum = 0, warAny = false;
+  const ownSum = {}, adjSum = {};
+  keys.forEach(([k]) => { ownSum[k] = 0; adjSum[k] = 0; });
   const rows = pts.map((pt, i) => {
     const prev = i ? pts[i - 1] : null;
     const cells = keys.map(([k]) => {
       const v = pt.get(k);
       if (!prev) return `<td class="rcell"><span class="rv ${k === "ovr" ? ratingClass(v) : ""}">${v}</span><span class="rd"></span></td>`;
       const actual = v - prev.get(k);
-      const own = prev.aged ? prev.aged(k) - prev.get(k) : null;
-      const title = own === null ? `${prev.get(k)} → ${v}` : `${prev.get(k)} → ${v}: ${sgn(own)} aging and growth, ${sgn(actual - own)} league adjustment`;
-      return `<td class="rcell"><span class="rv ${k === "ovr" ? ratingClass(v) : ""}">${v}</span>${delta(actual, title)}</td>`;
-    }).join("");
-    let adj = "<td></td>";
-    if (prev && prev.aged) {
+      if (!prev.aged) {
+        anyOld = true;
+        ownSum[k] += actual;
+        return `<td class="rcell"><span class="rv ${k === "ovr" ? ratingClass(v) : ""}">${v}</span>${delta(actual, `${prev.get(k)} → ${v} (this season didn't record the league adjustment separately)`)}<sup class="muted">*</sup></td>`;
+      }
       anyAdj = true;
-      const a = pt.get("ovr") - prev.aged("ovr");
-      adj = `<td>${adjChip(a, `OVR ${prev.get("ovr")} → ${prev.aged("ovr")} after aging, → ${pt.get("ovr")} after the league adjustment`)}</td>`;
-    }
+      const own = prev.aged(k) - prev.get(k), adj = actual - own;
+      ownSum[k] += own;
+      adjSum[k] += adj;
+      const title = `${prev.get(k)} → ${prev.aged(k)} from his own aging and growth (${sgn(own)})`
+        + (adj ? `, → ${v} after the league adjustment (${sgn(adj)})` : "");
+      return `<td class="rcell"><span class="rv ${k === "ovr" ? ratingClass(v) : ""}">${v}</span>${delta(own, title)}</td>`;
+    }).join("");
     const played = seasonPlayed(name, isB, pt.season);
     if (played) { warSum += played.war; warAny = true; }
     const stat = played ? `<td>${dec(1)(played.war)}</td><td>${isB ? rate(played.stat) : dec(2)(played.stat)}</td>` : `<td class="muted">-</td><td class="muted">-</td>`;
     const label = `${yr(pt.season)}${pt.now ? ` <span class="tag">now</span>` : ""}`;
-    return `<tr${pt.now ? ' class="rnow"' : ""}><td class="t">${label}</td><td>${pt.age}</td>${cells}${adj}${stat}</tr>`;
+    return `<tr${pt.now ? ' class="rnow"' : ""}><td class="t">${label}</td><td>${pt.age}</td>${cells}${stat}</tr>`;
   }).reverse().join("");
   const first = pts[0], last = pts[pts.length - 1];
+  const totalTitle = (k) => `${first.get(k)} → ${last.get(k)}: ${sgn(ownSum[k])} his own aging and growth`
+    + (adjSum[k] ? `, ${sgn(adjSum[k])} league adjustments` : "");
   const total = pts.length > 1
-    ? `<tr class="rtotal"><td class="t">Total</td><td>${first.age}&ndash;${last.age}</td>${keys.map(([k]) => `<td class="rcell"><span class="rv"></span>${delta(last.get(k) - first.get(k), `${first.get(k)} → ${last.get(k)}`)}</td>`).join("")}<td></td><td>${warAny ? dec(1)(warSum) : ""}</td><td></td></tr>`
+    ? `<tr class="rtotal"><td class="t">Total</td><td>${first.age}&ndash;${last.age}</td>${keys.map(([k]) => `<td class="rcell"><span class="rv"></span>${delta(ownSum[k], totalTitle(k))}</td>`).join("")}<td>${warAny ? dec(1)(warSum) : ""}</td><td></td></tr>`
     : "";
-  const note = `<div class="muted small" style="margin-top:4px">Each season's ratings, and how they changed over the offseason before it (a year older). ${anyAdj
-    ? `<b>Lg adj.</b> is the yearly league-wide adjustment's share of the OVR change (it keeps 50 an average regular). `
-    : ""}${TOUCH ? "Tap" : "Hover"} a change for the details. Changes of 3 or more are bold.</div>`;
+  const note = `<div class="muted small" style="margin-top:4px">Each season's ratings, and how much he grew or declined on his own over the offseason before it (a year older)${anyAdj
+    ? `, not counting the yearly league-wide adjustment that keeps 50 an average regular. So a rating can move a little more or less than the change shows`
+    : ""}.${anyOld ? ` <b>*</b> Older seasons: the whole change, league adjustment included.` : ""} ${TOUCH ? "Tap" : "Hover"} a change for the details. Changes of 3 or more are bold.</div>`;
   return `<h4>Rating changes by season</h4><div class="panel tw rc-table"><table><thead><tr><th class="t">Season</th><th>Age</th>${keys.map(([, l]) => `<th>${l}</th>`).join("")}
-    <th title="The league-wide adjustment's share of the OVR change">Lg adj.</th><th>WAR</th><th>${isB ? "OPS" : "ERA"}</th></tr></thead>
+    <th>WAR</th><th>${isB ? "OPS" : "ERA"}</th></tr></thead>
     <tbody>${rows}${total}</tbody></table></div>${note}`;
 }
 function ratingChart(p, isB) {
